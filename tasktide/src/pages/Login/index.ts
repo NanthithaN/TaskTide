@@ -1,2 +1,1 @@
-// Login route page lives here.
-export {};
+export { LoginPage } from './LoginPage';

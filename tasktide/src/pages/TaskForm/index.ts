@@ -1,2 +1,1 @@
-// TaskForm route page lives here.
-export {};
+export { TaskFormPage } from './TaskFormPage';

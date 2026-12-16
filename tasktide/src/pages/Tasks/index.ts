@@ -1,2 +1,2 @@
-// Tasks route page lives here.
-export {};
+export { TasksPage } from './TasksPage';
+export { TaskDetailPage } from './TaskDetailPage';

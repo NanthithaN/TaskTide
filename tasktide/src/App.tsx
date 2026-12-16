@@ -1,33 +1,26 @@
-import { AppShell, Burger, Group, Text } from '@mantine/core';
-import { useDisclosure } from '@mantine/hooks';
-import { Sidebar } from './components';
+import { Navigate, Route, Routes } from 'react-router';
+import { AppLayout, ProtectedRoute } from './components';
+import { LoginPage } from './pages/Login';
+import { NotFoundPage } from './pages/NotFound';
+import { TaskFormPage } from './pages/TaskForm';
+import { TaskDetailPage, TasksPage } from './pages/Tasks';
 
 export function App() {
-  const [opened, { toggle }] = useDisclosure();
-
   return (
-    <AppShell
-      header={{ height: { base: 56, sm: 0 } }}
-      navbar={{
-        width: 240,
-        breakpoint: 'sm',
-        collapsed: { mobile: !opened },
-      }}
-      padding="md"
-    >
-      <AppShell.Header hiddenFrom="sm">
-        <Group h="100%" px="md">
-          <Burger opened={opened} onClick={toggle} size="sm" aria-label="Toggle navigation" />
-          <Text fw={700}>TaskTide</Text>
-        </Group>
-      </AppShell.Header>
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
 
-      <AppShell.Navbar>
-        <Sidebar />
-      </AppShell.Navbar>
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          <Route path="/tasks" element={<TasksPage />} />
+          <Route path="/tasks/new" element={<TaskFormPage />} />
+          <Route path="/tasks/:id" element={<TaskDetailPage />} />
+        </Route>
+      </Route>
 
-      <AppShell.Main />
-    </AppShell>
+      <Route path="/" element={<Navigate to="/tasks" replace />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
   );
 }
 
