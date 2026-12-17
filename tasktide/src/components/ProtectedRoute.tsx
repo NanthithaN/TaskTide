@@ -1,15 +1,12 @@
-import { useEffect } from 'react';
-import { Outlet, useNavigate } from 'react-router';
+import { Navigate, Outlet } from 'react-router';
+import { useAuthStore } from '../store';
 
 export function ProtectedRoute() {
-  const navigate = useNavigate();
-  const hasToken = false; // temporary placeholder until Step 2
+  const token = useAuthStore((state) => state.token);
 
-  useEffect(() => {
-    if (!hasToken) {
-      navigate('/login', { replace: true });
-    }
-  }, [hasToken, navigate]);
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
 
   return <Outlet />;
 }

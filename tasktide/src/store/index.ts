@@ -1,2 +1,1 @@
-// Zustand store (or Context) for the auth token lives here.
-export {};
+export { useAuthStore } from './authStore';
